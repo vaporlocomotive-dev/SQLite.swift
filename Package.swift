@@ -73,7 +73,7 @@ let package = Package(
             .trait(name: "FTS5", condition: .when(traits: ["FTS5"])),
             .trait(name: "RTree", condition: .when(traits: ["RTree"]))
         ]),
-        .package(url: "https://github.com/sqlcipher/SQLCipher.swift", from: "4.11.0")
+        .package(url: "https://github.com/sqlcipher/SQLCipher.swift", from: "4.22.0")
     ],
     targets: [target, testTarget],
     swiftLanguageModes: [.v6],

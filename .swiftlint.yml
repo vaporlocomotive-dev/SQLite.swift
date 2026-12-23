@@ -17,6 +17,7 @@ identifier_name:
   excluded:
     - db
     - in
+    - "`in`"
     - to
     - by
     - or

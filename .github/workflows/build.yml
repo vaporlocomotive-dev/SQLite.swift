@@ -6,6 +6,8 @@ on:
   pull_request:
     branches:
       - main
+permissions:
+  contents: read
 concurrency:
   group: ci-${{ github.ref }}
   cancel-in-progress:  ${{ github.ref != 'refs/heads/main' }}
@@ -19,7 +21,9 @@ jobs:
       IOS_SIMULATOR: 'iPhone 17'
       IOS_VERSION: 'latest'
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: "xcrun simctl list"
       run: "xcrun simctl list"
     - name: Update pod repo
@@ -66,7 +70,9 @@ jobs:
   build-linux:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      with:
+        persist-credentials: false
     - name: Install
       run: |
         sudo apt-get update -qq
@@ -82,11 +88,13 @@ jobs:
   build-android:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v4
-    - name: Run tests on Android
-      uses: skiptools/swift-android-action@v2
+    - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       with:
-        swift-version: 6.4.3
+        persist-credentials: false
+    - name: Run tests on Android
+      uses: skiptools/swift-android-action@2044b79660f201ccef8cbce62877e4ec5409f9c8 # v2.9.5
+      with:
+        swift-version: 6.4.4
         # Ubuntu runners low on space causes the emulator to fail to install
         free-disk-space: true
         swift-build-flags: --traits SQLiteSwiftCSQLite
